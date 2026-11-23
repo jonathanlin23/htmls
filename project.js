@@ -21,48 +21,32 @@ const products = [
     {name: "Yellow Sneakers", category: "Nike", price: 120, image: "images/yellow-nike.webp" },
 ];
 
-let shoppingCart = []; //shopping cart
-//to select HTML contaienrs
+let shoppingCart = [];
 const container = document.querySelector(".container");
-
 const cartContainer = document.querySelector(".cart-container");
-
 const total = document.querySelector("#total");
-
-
-// to display products
 function inject(item){
-   
-    container.insertAdjacentHTML(
-       
-        "beforeend",
-       
-        `<div class="card">
-        <h2>${item.name}</h2>
-       <img src="${item.image}" alt="${item.name}">
-        <p>Brand: ${item.category}</p>
-        <p>Price: $${item.price}</p>
-        <button class ="add-btn">Add to Cart </button>
-        </div>`
-    );
+container.insertAdjacentHTML(
+"beforeend",
+`<div class="card">
+<h2>${item.name}</h2>
+<img src="${item.image}" alt="${item.name}">
+<p>Brand: ${item.category}</p>
+<p>Price: $${item.price}</p>
+<button class ="add-btn">Add to Cart </button>
+</div>`
+);
 }
-
-//to display all products
 function displayProducts(items){
-    container.innerHTML = "";
-    items.forEach(inject);
-    
-    //select all add to cart buttons
-
-    const buttons = document.querySelectorAll(".add-btn");
-    buttons.forEach(function(button, index){
-    button.addEventListener("click", function(){
-        addItem(items[index]);
-    });
-    });
+container.innerHTML = "";
+items.forEach(inject);
+const buttons = document.querySelectorAll(".add-btn");
+buttons.forEach(function(button, index){
+button.addEventListener("click", function(){
+addItem(items[index]);
+});
+});
 }
-
-//filter by brand
 function filterProducts(brand) {
     if (brand === "All") {
         displayProducts(products);
@@ -73,20 +57,14 @@ function filterProducts(brand) {
         displayProducts(filteredProducts);
     }
 }
-
-//add to cart
 function addItem(item){
 shoppingCart.push(item);
 displayCart();
 }
-
-//remove
 function removeItem(index){
     shoppingCart.splice(index,1);
     displayCart();
 }
-
-//show shopping cart
 function displayCart(){
     cartContainer.innerHTML = "";
     let cartTotal = 0;
@@ -100,8 +78,6 @@ function displayCart(){
             </div>`
         );
     });
- 
-// select all remove buttons
 const removeButtons = document.querySelectorAll(".remove-btn");
 removeButtons.forEach(function(button,index) {
     button.addEventListener("click", function(){
