@@ -13,7 +13,7 @@ html, body, * {
   background-image: url("wp4883848.jpg");
   background-size: cover;
   background-position: center;
-  height: 100vh;
+  height: 70vh;
   width: 100%;
   position: relative;
 }
@@ -22,8 +22,8 @@ html, body, * {
   font-family:impact,sans-serif;
   font-size: 15rem;
   font-weight: 400;
-  text-align: center;
-  color: rgb(255, 255, 255);
+  text-align:left;
+  color: rgb(245, 34, 34);
   text-shadow: 0 0 15px;
 }
 
@@ -78,14 +78,6 @@ button {
   margin-bottom: 1rem;
 }
 
-.card h2 {
-  margin-bottom: 1rem;
-}
-
-.card p {
-  margin-bottom: 0.8rem;
-}
-
 .card button {
   width: 100%;
   margin-top: auto;
@@ -101,7 +93,6 @@ button {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border-bottom: 1px solid gray;
   font-weight: bold;
   font-size: 1.5rem;
 }
